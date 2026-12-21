@@ -3,203 +3,233 @@ marp: true
 theme: default
 size: 16:9
 paginate: true
+title: Application de gestion des Salons et Foires
+author: Ranya Amzghar
 style: |
   section {
-    font-family: "Aptos", "Segoe UI", sans-serif;
-    background: linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
-    color: #172033;
-    padding: 48px 64px;
-    border-radius: 18px;
-    box-shadow: inset 0 0 0 1px rgba(36, 59, 107, 0.08);
+    font-family: 'Aptos', 'Segoe UI', sans-serif;
+    background: #F5F5F0;
+    color: #222222;
+    padding: 45px 60px;
+    font-size: 21px;
+    line-height: 1.45;
+    justify-content: flex-start;
   }
-  section:not(.title-slide) {
-    background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 100%);
-  }
-  h1, h2 {
-    color: #243b6b;
-    letter-spacing: 0.01em;
-  }
+
   h1 {
-    font-size: 2.3em;
-    margin-bottom: 0.4em;
+    color: #000000;
+    font-size: 40px;
+    font-weight: 700;
+    border-bottom: 4px solid #F0B000;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
   }
+
   h2 {
-    font-size: 1.8em;
-    margin-bottom: 0.7em;
-    padding-bottom: 0.2em;
-    border-bottom: 2px solid rgba(36, 59, 107, 0.15);
+    color: #000000;
+    font-size: 32px;
+    font-weight: 700;
+    border-bottom: 4px solid #F0B000;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 22px;
   }
-  p, li {
-    font-size: 1.12em;
-    line-height: 1.6;
+
+  h3 {
+    color: #000000;
+    font-size: 24px;
+    font-weight: 600;
+    border: none;
   }
-  ul {
-    padding-left: 1.5em;
-  }
-  li + li {
-    margin-top: 0.38em;
-  }
+
   strong {
-    color: #1d4ed8;
+    color: #B98500;
   }
-  section.title-slide {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-    padding: 32px 48px 40px;
-    background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+
+  a {
+    color: #B98500;
   }
-  section.title-slide .brand-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 28px;
+
+  p {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  ul, ol {
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  table {
     width: 100%;
-    margin: 8px 0 18px;
+    border-collapse: collapse;
+    font-size: 20px;
+    margin-top: 12px;
   }
-  section.title-slide .brand-row img {
-    max-height: 88px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 3px 8px rgba(36, 59, 107, 0.12));
+
+  th {
+    background: #111111;
+    color: #F0B000;
+    padding: 10px 14px;
+    text-align: left;
   }
-  section.image-only {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 24px;
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #D8D8D0;
   }
-  section.image-only img {
-    max-width: 96%;
-    max-height: 78%;
-    object-fit: contain;
-    border-radius: 12px;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-  }
-  section.design-slide {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 28px 48px 22px;
-    background: #eef0eb;
-  }
-  section.design-slide h2 {
-    margin: 0 0 18px;
-    padding: 0;
-    border: 0;
-    font-size: 2.25em;
-    line-height: 1.2;
-    color: #243b6b;
-    text-align: center;
-  }
-  section.design-slide .design-card {
-    width: min(92%, 980px);
-    background: rgba(223, 232, 200, 0.82);
-    border-radius: 14px;
-    padding: 18px 22px 14px;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: inset 0 0 0 1px rgba(25, 34, 45, 0.08);
-  }
-  section.design-slide .design-card img {
+
+  img {
     display: block;
-    width: 100%;
     max-width: 100%;
-    max-height: 62vh;
+    max-height: 360px;
+    margin: 0 auto 14px;
     object-fit: contain;
-    border-radius: 0;
-    box-shadow: none;
+  }
+
+  section.title-slide {
+    background: #111111;
+    color: #F5F5F0;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+  section.title-slide h1 {
+    color: #F0B000;
+    border: none;
+    font-size: 48px;
+    margin-bottom: 32px;
+  }
+
+  section.title-slide h2 {
+    color: #F5F5F0;
+    border: none;
+    font-weight: 400;
+  }
+
+  section.title-slide p {
+    color: #F5F5F0;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  section.title-slide strong {
+    color: #F0B000;
+  }
+
+  section.image-only {
+    background: #111111;
+    color: #F5F5F0;
+  }
+
+  section.image-only h2 {
+    color: #F5F5F0;
+    border-bottom-color: #F0B000;
+  }
+
+  section.image-only strong {
+    color: #F0B000;
+  }
+
+  section.image-only img {
+    max-height: 340px;
+    margin: 8px auto 18px;
+    border-radius: 6px;
+  }
+
+  section.design-slide img {
+    max-height: 500px;
+    margin: 12px auto 0;
+  }
+
+  section.architecture p {
+    text-align: center;
+    margin: 4px 0;
+  }
+
+  section.architecture p:first-of-type {
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  section.compact ul {
+    column-count: 2;
+    column-gap: 36px;
+  }
+
+  section.compact img {
+    max-height: 270px;
+    margin: 0 auto 14px;
+  }
+
+  footer,
+  section::after {
+    color: #777777;
+    font-size: 13px;
+  }
+
+  section.title-slide::after,
+  section.image-only::after {
+    color: #AAAAAA;
   }
 ---
 
 <!-- _class: title-slide -->
 
-# Application de Salons & Foires
+# Application de gestion des Salons et Foires
 
-**Projet Fil Rouge — SOLICODE**
+**Ranya Amzghar**
 
-Ranya Amzghar  
-Fouad Es-Saraj
-
-2025–2026
+Encadrant : Fouad ES-SARAJ
 
 ---
 
 ## Remerciements
 
-Je remercie :
+Je tiens à remercier :
 
-- **SOLICODE** et les formateurs pour leur accompagnement ;
-- **Fouad Es-Saraj** pour l'encadrement du projet ;
-- les organisateurs, exposants et visiteurs à l'origine des besoins ;
-- mes collègues pour leurs retours pendant les ateliers.
+- Mon encadrant pédagogique pour son accompagnement et ses conseils.
+- Toute l'équipe pédagogique de SOLICODE.
+- Mes camarades pour leur entraide et leurs échanges.
+- Ma famille pour son soutien et ses encouragements.
 
 ---
 
 ## Introduction
 
-- Application destinée aux salons professionnels et foires ;
-- Gestion des événements, secteurs, exposants et stands ;
-- Trois utilisateurs : **organisateur, exposant, visiteur** ;
-- Objectif : centraliser les informations et faciliter les réservations.
+- Projet réalisé dans le cadre du **Projet Fil Rouge** à SOLICODE.
+- Développement d'une application web de gestion des salons et foires.
+- Centralisation des informations sur les événements, les exposants et les stands.
+- Objectif : faciliter l'organisation et la consultation des événements.
 
 ---
 
 ## Contexte du projet
 
-- Informations dispersées entre WhatsApp, Excel, e-mails et affiches ;
-- Suivi manuel des inscriptions et des stands ;
-- Risque de doublons et d'informations contradictoires ;
-- Besoin d'une interface simple, fiable et accessible sur mobile.
+**Situation actuelle :**
 
----
+- Utilisation de fichiers Excel et de formulaires papier.
+- Informations partagées sur WhatsApp et les réseaux sociaux.
+- Difficulté à suivre les inscriptions et les réservations.
+- Risque de réserver le même stand à plusieurs exposants.
 
-## Vision produit
+**Solution proposée :**
 
-- **Centraliser** événements, exposants et stands ;
-- **Simplifier** la publication et la recherche ;
-- **Fiabiliser** les réservations ;
-- **Accéder** aux informations depuis un téléphone.
-
-**Périmètre MVP**
-
-Secteurs · Événements · Exposants · Stands · Recherche · Rôles
-
----
-
-## Publics cibles
-
-| Organisateur | Exposant | Visiteur |
-|---|---|---|
-| Publier les événements | Trouver un salon | Découvrir les événements |
-| Gérer les stands | Réserver un emplacement | Filtrer par secteur |
-| Suivre les inscriptions | Consulter son profil | Consulter les détails |
-
----
-
-## Méthodologie Scrum
-
-- Rôles : Product Owner, équipe, Scrum Master ;
-- Travail découpé en sprints courts ;
-- Backlog priorisé avec **MoSCoW** ;
-- Réunions : planification, revue et rétrospective ;
-- Sprint 0 terminé : cadrage, analyse et conception.
+Une application web qui centralise les informations et facilite la gestion des salons et foires.
 
 ---
 
 <!-- _class: image-only -->
 
-## Méthode Scrum
+## Méthodologie : Scrum
 
 ![Méthode Scrum](../Rapport/M%C3%A9thodologie%20Scrum/scrum.png)
+
+- Travail organisé en sprints.
+- Priorisation du Product Backlog.
+- Revue et rétrospective à la fin du sprint.
 
 ---
 
@@ -209,248 +239,298 @@ Secteurs · Événements · Exposants · Stands · Recherche · Rôles
 
 ![Processus 2TUP](../Rapport/Processus%202TUP/images.jpg)
 
+- **Branche fonctionnelle** : analyse des besoins des utilisateurs.
+- **Branche technique** : choix de l'architecture et des technologies.
+- **Convergence** : conception et réalisation de la solution.
+
 ---
 
 <!-- _class: design-slide -->
 
 ## Design Thinking
 
-<div class="design-card">
-  <img src="../Rapport/Design%20Thinking/design_thinking.jpg" alt="Design Thinking" />
-</div>
+![Design Thinking](../Rapport/Design%20Thinking/design_thinking.jpg)
 
 ---
 
 ## Planification
 
-- **Sprint 0** : cadrage, vision, backlog, empathie ;
-- **Sprint 1** : socle technique et secteurs ;
-- **Sprint 2** : événements ;
-- **Sprint 3** : exposants et stands ;
-- **Sprint 4** : authentification et recherche ;
-- **Sprint 5** : tests, finitions et déploiement.
+Le projet est organisé en six sprints de deux semaines.
+
+| Sprint | Objectif | État |
+| --- | --- | --- |
+| Sprint 0 | Cadrage et conception | Terminé |
+| Sprint 1 | Socle technique et secteurs | À planifier |
+| Sprint 2 | Gestion des événements | Prévu |
+| Sprint 3 | Exposants et stands | Prévu |
+| Sprint 4 | Authentification et recherche | Prévu |
+| Sprint 5 | Tests et déploiement | Prévu |
 
 ---
 
 ## Branche fonctionnelle
 
-- Organisateur : création, modification et suppression ;
-- Exposant : inscription et réservation ;
-- Visiteur : recherche et consultation ;
-- Règle principale : **un stand réservé ne peut être attribué deux fois**.
+Trois utilisateurs principaux :
+
+- **Organisateur** : gérer les événements et les stands.
+- **Exposant** : trouver un salon et réserver un stand.
+- **Visiteur** : consulter et rechercher les événements.
+
+L'analyse fonctionnelle permet de comprendre leurs besoins et de définir les fonctionnalités attendues.
 
 ---
 
 ## Carte d'empathie
 
-### Organisateur
+**Organisateur**
 
-Stress lié aux doublons et aux listes multiples.
+- Difficulté à suivre les réservations.
+- Besoin de connaître les stands disponibles.
+- Peur des doubles attributions.
 
-### Exposant
+**Exposant**
 
-Besoin de prix, dates, surface et confirmation rapide.
+- Informations parfois incomplètes.
+- Difficulté à comparer les stands.
+- Besoin d'une réservation simple.
 
-### Visiteur
+**Visiteur**
 
-Recherche d'événements fiables près de chez lui.
-
-**Synthèse :** centraliser · simplifier · sécuriser · guider
+- Informations dispersées.
+- Difficulté à trouver les événements proches.
+- Besoin de consulter rapidement les dates et les lieux.
 
 ---
 
 ## Définition du problème
 
-- Les données sont réparties sur plusieurs outils ;
-- Les stands sont suivis manuellement ;
-- Les exposants reçoivent des informations incomplètes ;
-- Les visiteurs ne trouvent pas facilement les événements.
+**Problème :**
 
-> Comment permettre à chaque utilisateur d'accéder rapidement à une information fiable ?
+Les informations concernant les salons et les foires sont dispersées entre plusieurs outils.
+
+Cela rend la gestion des événements et des réservations difficile.
+
+**Question centrale :**
+
+Comment centraliser la publication des événements, l'inscription des exposants et la réservation des stands dans une application web simple et accessible sur mobile ?
 
 ---
 
 ## Idéation
 
-- Une seule application pour tous les acteurs ;
-- Tableau de bord pour l'organisateur ;
-- Recherche combinée par secteur, ville et date ;
-- États visuels : **libre** / **réservé** ;
-- Confirmation avant chaque suppression ;
-- Interface responsive à partir de 320 px.
+À partir des problèmes identifiés, plusieurs solutions ont été proposées :
+
+- Une page centralisée pour consulter les événements.
+- Des filtres par ville, secteur et date.
+- Une gestion des stands avec les statuts disponible et réservé.
+- Des formulaires simples pour les exposants.
+- Une interface responsive.
+- Une gestion centralisée pour les organisateurs.
 
 ---
 
 ## Diagramme de cas d'utilisation
 
-### Acteurs
+![bg right:48% fit](../Rapport/Diagramme%20de%20cas%20d'utilisation/diagramme-de-cas-utilisation.png)
 
-- Administrateur ;
-- Organisateur ;
-- Exposant ;
-- Visiteur.
+**Acteurs :**
 
-### Cas principaux
+- Administrateur
+- Responsable d'événement
+- Exposant
+- Visiteur
 
-Gérer les événements · Gérer les stands · Réserver · Rechercher · Consulter
+**Principales actions :**
 
----
-
-<!-- _class: image-only -->
-
-## Diagramme de cas d'utilisation
-
-![Diagramme de cas d'utilisation](../Rapport/Diagramme%20de%20cas%20d'utilisation/diagramme-de-cas-utilisation.png)
+- Gérer les événements et les stands.
+- Gérer les exposants.
+- Rechercher et consulter les événements.
+- Réserver un stand.
 
 ---
 
 ## Stack technologique
 
-- **Backend prévu** : PHP 8 · Laravel ;
-- **Base prévue** : MySQL ;
-- **Frontend prévu** : Blade · Tailwind · Alpine.js ;
-- **Sécurité** : validation, CSRF, rôles et hachage ;
-- **Tests** : PHPUnit ;
-- **Mobile prévu** : évolution Android avec API.
+**Stack cible prévue :**
 
-> La stack ci-dessus décrit la cible prévue du MVP.
+- **Backend** · PHP · Laravel
+- **Frontend** · Blade · Tailwind CSS
+- **Composants UI** · Preline UI
+- **Interactions** · Alpine.js
+- **Base de données** · MySQL
+- **Authentification API** · Laravel Sanctum
+- **Tests** · PHPUnit
+- **Mobile futur** · Kotlin / Android
 
----
+**Prototype actuel :**
 
-## Architecture cible
-
-**Navigateur**
-
-↓
-
-**Contrôleurs Laravel**
-
-↓
-
-**Modèles & règles métier**
-
-↓
-
-**Base de données MySQL**
+PHP natif · HTML · Tailwind CSS · JavaScript natif · JSON
 
 ---
 
-## Architecture du prototype actuel
+<!-- _class: architecture -->
 
-- Frontend : HTML · Tailwind CSS via CDN · JavaScript ;
-- Backend : PHP natif ;
-- API : endpoints HTTP / JSON ;
-- Stockage : fichiers JSON ;
-- Gestion partielle : événements et secteurs.
+## Architecture
 
-> Ce prototype n'est pas encore l'application Laravel/MySQL cible.
+**Architecture du prototype actuel :**
+
+Interface web · HTML / Tailwind CSS
+
+↓
+
+JavaScript natif
+
+↓
+
+API HTTP / JSON · PHP natif
+
+↓
+
+Classes métier · Managers · Validations
+
+↓
+
+JsonStorage
+
+↓
+
+Fichiers JSON
 
 ---
 
-## Fonctionnalités du prototype
+## Prototype : événements et secteurs
 
-- CRUD des événements ;
-- CRUD des secteurs ;
-- Recherche et filtres ;
-- Détails et modales ;
-- Confirmation de suppression ;
-- Notifications ;
-- Endpoints pour exposants et stands.
+**Gestion des événements :**
+
+- Création d'un événement.
+- Consultation de la liste.
+- Modification et suppression.
+- Recherche par titre, lieu et ville.
+- Filtrage par statut.
+
+**Gestion des secteurs :**
+
+- Création et consultation.
+- Modification et suppression.
+- Recherche par nom ou mot-clé.
 
 ---
 
 ## Relations des données
 
-- **Événement** contient plusieurs **stands** ;
-- **Exposant** réserve au plus un stand actif ;
-- **Secteur** regroupe plusieurs **exposants** ;
-- Un stand appartient à un seul événement.
+- **Événement** → contient plusieurs stands.
+- **Stand** → appartient à un seul événement.
+- **Exposant** → appartient à un secteur d'activité.
+- **Exposant** → peut réserver un ou plusieurs stands.
+- **Stand** → peut être réservé par au plus un exposant à la fois.
 
-![Diagramme de classes](../Rapport/Diagramme%20de%20classes/diagramme-de-classes.png)
+Ces relations représentent le modèle métier prévu.
 
 ---
+
+## Structure technique
+
+**Frontend**
+
+- HTML
+- Tailwind CSS via CDN
+- JavaScript natif
+
+**Backend**
+
+- PHP natif
+- API HTTP / JSON
+- Classes métier et Managers
+- Classes de validation
+
+**Stockage**
+
+- JsonStorage
+- Fichiers JSON : événements, secteurs, exposants et stands
+
+---
+
+<!-- _class: compact -->
 
 ## Diagramme de classes
 
-- **Evenement** : nom, dates, lieu, ville, statut ;
-- **Stand** : numéro, superficie, prix, statut ;
-- **Exposant** : raison sociale, e-mail, téléphone ;
-- **Secteur_activité** : nom, description.
+![Diagramme de classes](../Rapport/Diagramme%20de%20classes/diagramme-de-classes.png)
 
-**Intégrité**
+**Classes principales :**
 
-Numéro unique · événement lié · stand réservé une seule fois
+- `Evenement`
+- `Secteur`
+- `Exposant`
+- `Stand`
 
----
+**Classes de gestion et de support :**
 
-## Maquettes et interface
-
-- Page d'accueil responsive ;
-- Liste et filtres des événements ;
-- Recherche par mot-clé, secteur, ville et date ;
-- Interface d'administration pour événements et secteurs ;
-- Charte : bleu marine, bleu principal et fond clair ;
-- Affichage validé lors du Sprint 0 à 375, 768 et 1280 px.
+- `EvenementManager`
+- `SecteurManager`
+- `ExposantManager`
+- `StandManager`
+- `JsonStorage`
+- `ApiResponse`
 
 ---
 
-## Parcours utilisateur
+## Maquettes
 
-### Visiteur
+**Maquette visiteur : ExpoSphere**
 
-Accueil → Recherche → Résultats → Détails
+- Page d'accueil responsive.
+- Recherche et filtres des événements.
+- Cartes des salons et des exposants.
+- Programme des événements.
+- Badge de démonstration et fenêtres modales.
 
-### Exposant
-
-Connexion → Événement → Stands disponibles → Réservation
-
-### Organisateur
-
-Connexion → Tableau de bord → Ajouter ou modifier → Confirmation
+La maquette est indépendante et n'est pas connectée au backend PHP.
 
 ---
 
 ## Réalisation
 
-- Prototype PHP fonctionnel disponible ;
-- Vérification syntaxique PHP réussie ;
-- Vérification JavaScript réussie ;
-- API testées avec des réponses HTTP 200 ;
-- Laravel/MySQL et authentification encore à intégrer ;
-- Réservation et interface complète des exposants à finaliser ;
-- Tests PHPUnit à créer.
+**État actuel du prototype :**
+
+- Interface d'administration des événements et des secteurs.
+- API CRUD pour les événements, secteurs, exposants et stands.
+- Validation des données reçues.
+- Stockage des données dans des fichiers JSON.
+
+**À réaliser :**
+
+- Intégration de Laravel et MySQL.
+- Interface de gestion des exposants et des stands.
+- Authentification et rôles.
+- Parcours complet de réservation.
+- Tests automatisés et déploiement.
 
 ---
 
-## Difficultés rencontrées
+## Tests et validation
 
-- Passage des données JSON vers une base relationnelle ;
-- Organisation des relations entre événements, stands et exposants ;
-- Validation des règles de réservation ;
-- Séparation prévue des rôles ;
-- Documentation des tests et de l'environnement ;
-- Maintien de la cohérence entre maquette, prototype et cible.
+Vérifications techniques effectuées :
 
----
+- Syntaxe PHP : **18 fichiers vérifiés, aucune erreur**.
+- Syntaxe JavaScript : vérification réussie.
+- Requêtes HTTP vers l'interface et les quatre API : réponses HTTP 200.
+- Données JSON : réponses lisibles.
 
-## Prochaines étapes
-
-1. Installer Laravel et configurer MySQL ;
-2. Migrer les données JSON ;
-3. Finaliser les CRUD ;
-4. Implémenter authentification et rôles ;
-5. Ajouter les tests PHPUnit ;
-6. Tester les parcours sur mobile ;
-7. Déployer une version démontrable.
+Les tests automatisés métier avec PHPUnit restent à réaliser.
 
 ---
 
 ## Démonstration
 
-- Accueil et recherche ;
-- Liste des événements ;
-- Ajout, modification et suppression ;
-- Recherche des secteurs ;
-- Modales et notifications ;
-- États vide, succès et erreur ;
-- Réponse des API PHP/JSON.
+**Présentation du prototype d'administration :**
+
+1. Afficher la liste des événements.
+2. Ajouter un événement.
+3. Modifier un événement.
+4. Rechercher et filtrer les événements.
+5. Consulter les secteurs.
+6. Ajouter ou modifier un secteur.
+
+---
+
+**Merci pour votre attention !**
