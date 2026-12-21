@@ -1,0 +1,7 @@
+# Conclusion
+
+Le Sprint 0 a produit les éléments de cadrage, d'analyse et de conception documentés dans ce rapport. Le dépôt contient aussi un prototype composé d'une interface d'administration pour les événements et les secteurs, d'endpoints PHP pour quatre ressources et de données JSON de démonstration. Les vérifications syntaxiques et les requêtes de lecture décrites dans la section Réalisation ont réussi ; elles ne démontrent pas la conformité du produit complet.
+
+Le prototype ne correspond pas encore à la stack cible Laravel/MySQL et ne réalise pas le MVP complet. La gestion intégrée des exposants et des stands, le parcours de réservation, l'authentification, les rôles, une base relationnelle, les tests automatisés métier et le déploiement restent à réaliser ou à valider. Selon le README, le Sprint 1 reste à planifier ; les documents de sprint fournis ne permettent pas d'attribuer le prototype à un sprint précis.
+
+Les travaux futurs devront rapprocher l'implémentation du cadrage et mettre à jour les documents de suivi au fil des sprints. Le paiement en ligne, la billetterie, le plan interactif, les notifications et l'application Android restent hors MVP ou prévus comme évolutions ultérieures. Les difficultés rencontrées et les compétences acquises ne sont pas documentées dans les sources examinées.
