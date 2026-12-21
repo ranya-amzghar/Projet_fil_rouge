@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpoSphere — Découvrez les Salons & Foires | Accueil Visiteur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-navy: #1E3A8A;
+      --color-primary: #2563EB;
+      --color-primary-hover: #1D4ED8;
+      --color-primary-soft: #EFF6FF;
+      --color-soft-blue: #DBEAFE;
+      --color-accent: #F59E0B;
+      --color-accent-dark: #D97706;
+      --color-bg: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-border: #E5E7EB;
+      --color-text-main: #1F2937;
+      --color-text-muted: #4B5563;
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-success-text: #047857;
+      --color-warning-bg: #FFFBEB;
+      --color-warning-text: #B45309;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.25;
+      color: var(--color-text-main);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- HEADER / NAVBAR ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+    .nav-links a:hover { color: var(--color-primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: var(--color-text-main);
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--color-surface);
+      color: var(--color-text-main);
+      border: 1px solid var(--color-border);
+    }
+    .btn-outline:hover { background: var(--color-primary-soft); border-color: #BFDBFE; color: var(--color-navy); }
+    .btn-accent {
+      background: var(--color-accent);
+      color: #1F2937;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+    .btn-accent:hover { background: #FBBF24; transform: translateY(-1px); }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+
+    /* ---------- HERO VISITEUR ---------- */
+    .hero {
+      padding: 54px 0 46px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.12), transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(245, 158, 11, 0.12), transparent 36%),
+        linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--color-primary); }
+    .hero p {
+      font-size: 1.04rem;
+      color: var(--color-text-muted);
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    /* Search Bar */
+    .search-box {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 10px;
+      background: var(--color-surface);
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid transparent;
+    }
+    .input-group:focus-within {
+      border-color: var(--color-primary);
+      background: #fff;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 0;
+      font-size: 0.92rem;
+      color: var(--color-text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .hero-reassurance {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+    .hero-reassurance span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Featured Visitor Pass Card */
+    .spotlight-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .spotlight-top {
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #fff;
+      padding: 20px 22px;
+    }
+    .spotlight-top .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 10px;
+    }
+    .spotlight-body { padding: 20px 22px; }
+    .spotlight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+    .stat-mini {
+      background: #F8FAFC;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+    .stat-mini strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--color-primary);
+    }
+    .stat-mini span { font-size: 0.75rem; color: var(--color-text-muted); }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 52px 0; }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-header h2 { font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 6px; }
+    .section-header p { color: var(--color-text-muted); font-size: 0.96rem; }
+
+    /* ---------- CATEGORIES STRIP ---------- */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .cat-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .cat-card:hover, .cat-card.active {
+      border-color: var(--color-primary);
+      background: var(--color-primary-soft);
+      transform: translateY(-2px);
+    }
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .cat-card.active .cat-icon { background: #fff; }
+    .cat-card h3 { font-size: 0.95rem; margin-bottom: 2px; }
+    .cat-card span { font-size: 0.8rem; color: var(--color-text-muted); }
+
+    /* ---------- FILTERS & SALON CARDS ---------- */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .chip.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+    .toggle-free {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+      cursor: pointer;
+    }
+    .toggle-free input { accent-color: var(--color-primary); width: 16px; height: 16px; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .salon-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .salon-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .card-cover {
+      height: 162px;
+      position: relative;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      color: #fff;
+    }
+    .cover-tech { background: linear-gradient(135deg, #1E3A8A, #2563EB 65%, #60A5FA); }
+    .cover-craft { background: linear-gradient(135deg, #78350F, #D97706 65%, #F59E0B); }
+    .cover-green { background: linear-gradient(135deg, #1E3A8A, #1D4ED8 55%, #3B82F6); }
+    .cover-job { background: linear-gradient(135deg, #1F2937, #374151 60%, #2563EB); }
+    .cover-food { background: linear-gradient(135deg, #881337, #E11D48 65%, #FB7185); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-glass { background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(6px); color: #fff; }
+    .badge-free { background: var(--color-success-bg); color: var(--color-success-text); }
+    .badge-paid { background: var(--color-warning-bg); color: var(--color-warning-text); }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card-title { font-size: 1.1rem; margin-bottom: 8px; }
+    .card-desc { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 16px; flex: 1; }
+    .card-stats {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      margin-bottom: 14px;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* ---------- EXPOSANTS & PROGRAMME ---------- */
+    .surface-section {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .exhibitors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .exhibitor-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exhibitor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .exhibitor-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .stand-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--color-soft-blue);
+      color: var(--color-navy);
+    }
+
+    .program-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .session-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .session-time {
+      min-width: 80px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .fav-btn {
+      margin-left: auto;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      background: #fff;
+      white-space: nowrap;
+    }
+    .fav-btn.active { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+
+    /* ---------- COMMENT CA MARCHE (VISITEUR) ---------- */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .step-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--color-primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .step-card p { font-size: 0.9rem; color: var(--color-text-muted); }
+
+    /* ---------- MODALS & TOAST ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 450px;
+      background: var(--color-surface);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .badge-header {
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #fff;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .modal-body { padding: 24px; }
+    .qr-box {
+      width: 168px;
+      height: 168px;
+      margin: 14px auto;
+      padding: 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .ticket-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: var(--color-primary-soft);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .form-field { margin-bottom: 14px; text-align: left; }
+    .form-field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .form-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 70;
+      background: #1F2937;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      max-width: 360px;
+    }
+    .toast.show { display: block; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #1F2937;
+      color: #D1D5DB;
+      padding: 48px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .footer-grid h4 { color: #fff; margin-bottom: 12px; font-size: 0.95rem; }
+    .footer-grid ul { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
+    .footer-grid a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #94A3B8;
+    }
+
+    /* ---------- MOBILE DRAWER ---------- */
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px 20px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .mobile-drawer.open { display: flex; }
+
+    /* ---------- RESPONSIVE BREAKPOINTS ---------- */
+    @media (max-width: 1023px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .exhibitors-grid { grid-template-columns: repeat(2, 1fr); }
+      .program-list, .steps-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links, .nav-actions { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .search-box { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid, .exhibitors-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .session-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR VISITEUR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">E</span>
+        <span>ExpoSphere</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation visiteur">
+        <a href="#categories">Catégories</a>
+        <a href="#salons">Salons & Foires</a>
+        <a href="#exposants">Exposants</a>
+        <a href="#programme">Conférences</a>
+        <a href="#comment-ca-marche">Comment ça marche</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="openAuthModal()">
+          Connexion
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="openBadgeModal('Tech & Industrie Expo 2027', '14 – 16 Mai 2027 · Casablanca')">
+          Mon E-Badge QR
+        </button>
+      </div>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" onclick="toggleMobileMenu()">
+        ☰
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#categories" onclick="toggleMobileMenu()">Catégories</a>
+      <a href="#salons" onclick="toggleMobileMenu()">Salons & Foires</a>
+      <a href="#exposants" onclick="toggleMobileMenu()">Exposants</a>
+      <a href="#programme" onclick="toggleMobileMenu()">Conférences</a>
+      <button class="btn btn-outline" onclick="openAuthModal(); toggleMobileMenu()">Connexion / Inscription</button>
+      <button class="btn btn-primary" onclick="openBadgeModal('Tech & Industrie Expo 2027', '14 – 16 Mai 2027 · Casablanca'); toggleMobileMenu()">
+        Afficher mon E-Badge QR
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO VISITEUR -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">Votre passeport digital pour les salons & foires</span>
+        <h1>Trouvez vos prochains <span>salons et foires</span> et entrez en 3 secondes.</h1>
+        <p>
+          Explorez les événements près de chez vous, téléchargez votre e-badge QR Code gratuitement,
+          repérez les exposants qui vous intéressent et planifiez vos conférences depuis votre mobile.
+        </p>
+
+        <div class="search-box" role="search">
+          <div class="input-group">
+            <span>🔍</span>
+            <input id="searchInput" type="text" placeholder="Rechercher un salon, thème, ville..." oninput="filterSalons()" />
+          </div>
+          <div class="input-group">
+            <span>📍</span>
+            <select id="cityFilter" onchange="filterSalons()">
+              <option value="all">Toutes les villes</option>
+              <option value="Casablanca">Casablanca</option>
+              <option value="Rabat">Rabat</option>
+              <option value="Tanger">Tanger</option>
+              <option value="Marrakech">Marrakech</option>
+              <option value="Agadir">Agadir</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('salons').scrollIntoView()">
+            Trouver un salon
+          </button>
+        </div>
+
+        <div class="hero-reassurance">
+          <span>✓ Inscription en moins de 60 sec</span>
+          <span>✓ E-Badge QR sur mobile</span>
+          <span>✓ Programme & RDV exposants</span>
+        </div>
+      </div>
+
+      <!-- Carte Mise en avant (Salon du moment) -->
+      <aside class="spotlight-card" aria-label="Événement à la une">
+        <div class="spotlight-top">
+          <span class="tag">Événement à la une · Pass Pro Gratuit</span>
+          <h2 style="color:#fff; font-size:1.3rem; margin-bottom:4px;">Tech & Industrie Expo 2027</h2>
+          <p style="color:rgba(255,255,255,0.88); font-size:0.88rem;">14 – 16 Mai 2027 · Parc des Expositions, Casablanca</p>
+        </div>
+        <div class="spotlight-body">
+          <p style="font-size:0.9rem; color:var(--color-text-muted);">
+            Découvrez les innovations en robotique, cloud industriel et automatisation. Accès direct au hall et aux 18 conférences inclus.
+          </p>
+          <div class="spotlight-stats">
+            <div class="stat-mini">
+              <strong>64</strong>
+              <span>Exposants</span>
+            </div>
+            <div class="stat-mini">
+              <strong>18</strong>
+              <span>Conférences</span>
+            </div>
+            <div class="stat-mini">
+              <strong>Gratuit</strong>
+              <span>Pass Visiteur</span>
+            </div>
+          </div>
+          <button class="btn btn-accent" style="width:100%;" onclick="openBadgeModal('Tech & Industrie Expo 2027', '14 – 16 Mai 2027 · Casablanca')">
+            Obtenir mon E-Badge gratuit
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CATEGORIES POPULAIRES -->
+  <section id="categories" style="padding-bottom: 16px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Explorer par thématique</h2>
+          <p>Cliquez sur une catégorie pour filtrer les salons et foires disponibles.</p>
+        </div>
+      </div>
+
+      <div class="categories-grid">
+        <button class="cat-card active" onclick="selectCategory('all', this)">
+          <div class="cat-icon">✨</div>
+          <h3>Tous les salons</h3>
+          <span>5 événements</span>
+        </button>
+        <button class="cat-card" onclick="selectCategory('tech', this)">
+          <div class="cat-icon">🤖</div>
+          <h3>Tech & Industrie</h3>
+          <span>Innovation & B2B</span>
+        </button>
+        <button class="cat-card" onclick="selectCategory('artisanat', this)">
+          <div class="cat-icon">🏺</div>
+          <h3>Artisanat & Terroir</h3>
+          <span>Foires régionales</span>
+        </button>
+        <button class="cat-card" onclick="selectCategory('ecologie', this)">
+          <div class="cat-icon">🌱</div>
+          <h3>Énergie & Habitat</h3>
+          <span>Construction durable</span>
+        </button>
+        <button class="cat-card" onclick="selectCategory('emploi', this)">
+          <div class="cat-icon">💼</div>
+          <h3>Emploi & Métiers</h3>
+          <span>Forums recrutement</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE DES SALONS & FOIRES -->
+  <section id="salons">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Prochains Salons & Foires</h2>
+          <p>Consultez les fiches détaillées ou réservez directement votre billet d'entrée.</p>
+        </div>
+        <span id="salonCount" style="font-size: 0.88rem; font-weight: 600; color: var(--color-text-muted);">5 événements affichés</span>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-chips" role="group" aria-label="Filtrer par catégorie">
+          <button class="chip active" data-cat="all" onclick="selectCategory('all', this)">Tous</button>
+          <button class="chip" data-cat="tech" onclick="selectCategory('tech', this)">Technologie</button>
+          <button class="chip" data-cat="artisanat" onclick="selectCategory('artisanat', this)">Artisanat & Terroir</button>
+          <button class="chip" data-cat="ecologie" onclick="selectCategory('ecologie', this)">Énergie & Habitat</button>
+          <button class="chip" data-cat="emploi" onclick="selectCategory('emploi', this)">Emploi & Formation</button>
+          <button class="chip" data-cat="gastronomie" onclick="selectCategory('gastronomie', this)">Gastronomie</button>
+        </div>
+
+        <label class="toggle-free">
+          <input type="checkbox" id="freeOnly" onchange="filterSalons()" />
+          Entrée gratuite uniquement
+        </label>
+      </div>
+
+      <div id="salonsGrid" class="cards-grid">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPOSANTS A LA UNE (VUE VISITEUR) -->
+  <section id="exposants" class="surface-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Exposants à découvrir</h2>
+          <p>Repérez leur emplacement avant votre visite et ajoutez-les à votre liste de favoris.</p>
+        </div>
+      </div>
+
+      <div class="exhibitors-grid">
+        <article class="exhibitor-card">
+          <div class="exhibitor-top">
+            <span class="exhibitor-logo">AR</span>
+            <span class="stand-pill">Stand A-02 · Hall A</span>
+          </div>
+          <div>
+            <h3 style="font-size:1rem;">Atlas Robotics</h3>
+            <p style="font-size:0.84rem; color:var(--color-text-muted);">Bras robotisés & capteurs industriels intelligents.</p>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <button class="fav-btn" style="margin-left:0; flex:1;" onclick="toggleFavorite(this, 'Exposant')">☆ Favori</button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Demande de RDV avec Atlas Robotics (Stand A-02) envoyée.')">Prendre RDV</button>
+          </div>
+        </article>
+
+        <article class="exhibitor-card">
+          <div class="exhibitor-top">
+            <span class="exhibitor-logo">GB</span>
+            <span class="stand-pill">Stand B-03 · Hall A</span>
+          </div>
+          <div>
+            <h3 style="font-size:1rem;">GreenBuild Solutions</h3>
+            <p style="font-size:0.84rem; color:var(--color-text-muted);">Panneaux solaires hybrides & isolation thermique.</p>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <button class="fav-btn" style="margin-left:0; flex:1;" onclick="toggleFavorite(this, 'Exposant')">☆ Favori</button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Demande de RDV avec GreenBuild (Stand B-03) envoyée.')">Prendre RDV</button>
+          </div>
+        </article>
+
+        <article class="exhibitor-card">
+          <div class="exhibitor-top">
+            <span class="exhibitor-logo">CM</span>
+            <span class="stand-pill">Stand B-01 · Hall A</span>
+          </div>
+          <div>
+            <h3 style="font-size:1rem;">CloudMaghreb SA</h3>
+            <p style="font-size:0.84rem; color:var(--color-text-muted);">Hébergement souverain & cybersécurité PME.</p>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <button class="fav-btn" style="margin-left:0; flex:1;" onclick="toggleFavorite(this, 'Exposant')">☆ Favori</button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Demande de RDV avec CloudMaghreb (Stand B-01) envoyée.')">Prendre RDV</button>
+          </div>
+        </article>
+
+        <article class="exhibitor-card">
+          <div class="exhibitor-top">
+            <span class="exhibitor-logo">AT</span>
+            <span class="stand-pill">Stand C-14 · Hall B</span>
+          </div>
+          <div>
+            <h3 style="font-size:1rem;">Coopérative Argana</h3>
+            <p style="font-size:0.84rem; color:var(--color-text-muted);">Produits du terroir certifiés & artisanat du Souss.</p>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <button class="fav-btn" style="margin-left:0; flex:1;" onclick="toggleFavorite(this, 'Exposant')">☆ Favori</button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Demande de RDV avec Coopérative Argana envoyée.')">Prendre RDV</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME DES CONFERENCES -->
+  <section id="programme">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Conférences & Temps forts à ne pas manquer</h2>
+          <p>Enregistrez les sessions qui vous intéressent pour construire votre parcours de visite.</p>
+        </div>
+      </div>
+
+      <div class="program-list">
+        <article class="session-card">
+          <div class="session-time">10:00<br /><span style="font-weight: 500; font-size: 0.75rem;">Salle Iris</span></div>
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 4px;">Industrie 4.0 : Automatisation des PME locales</h3>
+            <p style="font-size: 0.86rem; color: var(--color-text-muted);">Par Karim Bennani (Atlas Robotics) · 45 min · Accès libre</p>
+          </div>
+          <button class="fav-btn" onclick="toggleFavorite(this, 'Conférence')">☆ Favori</button>
+        </article>
+
+        <article class="session-card">
+          <div class="session-time">14:30<br /><span style="font-weight: 500; font-size: 0.75rem;">Auditorium</span></div>
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 4px;">Transition énergétique & bâtiments durables</h3>
+            <p style="font-size: 0.86rem; color: var(--color-text-muted);">Table ronde animée par GreenBuild · 60 min · Accès libre</p>
+          </div>
+          <button class="fav-btn" onclick="toggleFavorite(this, 'Conférence')">☆ Favori</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT CA MARCHE -->
+  <section id="comment-ca-marche" class="surface-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Votre visite simplifiée en 3 étapes</h2>
+          <p>Fini les files d'attente à l'accueil et les programmes papier égarés.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Choisissez votre salon</h3>
+          <p>Filtrez par ville, date ou thématique et consultez la liste des exposants et conférences.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Obtenez votre E-Badge QR</h3>
+          <p>Inscrivez-vous en 60 secondes et recevez immédiatement votre badge sur mobile et par email.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Profitez sur place</h3>
+          <p>Présentez votre QR Code à l'entrée et retrouvez vos exposants et conférences favoris.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color: #fff; margin-bottom: 12px;">
+            <span class="brand-mark">E</span>
+            <span>ExpoSphere</span>
+          </div>
+          <p style="font-size: 0.88rem; color: #94A3B8; max-width: 34ch;">
+            La plateforme de référence pour découvrir les salons professionnels et foires grand public, obtenir son e-badge et préparer sa visite.
+          </p>
+        </div>
+        <div>
+          <h4>Pour les Visiteurs</h4>
+          <ul>
+            <li><a href="#salons">Salons à venir</a></li>
+            <li><a href="#exposants">Exposants à la une</a></li>
+            <li><a href="#programme">Programme conférences</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Espaces Pro</h4>
+          <ul>
+            <li><a href="#" onclick="showToast('Portail Exposant : réservation de stands disponible au Sprint 2.'); return false;">Devenir Exposant</a></li>
+            <li><a href="#" onclick="showToast('Portail Organisateur : gestion des salons disponible au Sprint 1.'); return false;">Organiser un salon</a></li>
+            <li><a href="#" onclick="showToast('Application Android (Kotlin) dédiée au check-in QR.'); return false;">App Android Check-in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Projet Fil Rouge</h4>
+          <ul>
+            <li>Maquette Accueil Visiteur (Sprint 0)</li>
+            <li>Stack : Laravel, Tailwind CSS, Preline UI, Alpine.js & Android (Kotlin)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ExpoSphere — Plateforme de Salons et Foires</span>
+        <span>Interface Visiteur Responsive (Mobile · Tablette · Desktop)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL E-BADGE QR VISITEUR -->
+  <div id="badgeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="badgeTitle">
+    <div class="modal">
+      <div class="badge-header">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">E-Badge Visiteur Officiel</span>
+          <h3 id="badgeTitle" style="color: #fff; margin-top: 4px;">Tech & Industrie Expo 2027</h3>
+          <p id="badgeSub" style="font-size: 0.82rem; color: rgba(255,255,255,0.85); margin-top: 2px;">14 – 16 Mai 2027 · Casablanca</p>
+        </div>
+        <button onclick="closeModal('badgeModal')" style="color: #fff; font-size: 1.3rem;" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p id="badgeVisitorName" style="font-weight: 700; font-size: 1.12rem;">Salma Chraibi</p>
+        <p style="font-size: 0.84rem; color: var(--color-text-muted);">PASS VISITEUR · Accès Halls & Conférences</p>
+
+        <div class="qr-box" aria-label="QR Code du billet">
+          <svg viewBox="0 0 100 100" width="142" height="142" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" fill="#ffffff"/>
+            <rect x="6" y="6" width="26" height="26" fill="none" stroke="#1F2937" stroke-width="5"/>
+            <rect x="13" y="13" width="12" height="12" fill="#1F2937"/>
+            <rect x="68" y="6" width="26" height="26" fill="none" stroke="#1F2937" stroke-width="5"/>
+            <rect x="75" y="13" width="12" height="12" fill="#1F2937"/>
+            <rect x="6" y="68" width="26" height="26" fill="none" stroke="#1F2937" stroke-width="5"/>
+            <rect x="13" y="75" width="12" height="12" fill="#1F2937"/>
+            <rect x="40" y="10" width="6" height="6" fill="#2563EB"/>
+            <rect x="52" y="10" width="8" height="8" fill="#1F2937"/>
+            <rect x="40" y="24" width="12" height="6" fill="#1F2937"/>
+            <rect x="10" y="42" width="10" height="6" fill="#1F2937"/>
+            <rect x="26" y="40" width="8" height="12" fill="#2563EB"/>
+            <rect x="42" y="42" width="16" height="16" fill="#1F2937"/>
+            <rect x="66" y="40" width="8" height="8" fill="#1F2937"/>
+            <rect x="80" y="42" width="12" height="10" fill="#2563EB"/>
+            <rect x="42" y="66" width="8" height="8" fill="#2563EB"/>
+            <rect x="56" y="64" width="12" height="10" fill="#1F2937"/>
+            <rect x="74" y="68" width="16" height="8" fill="#1F2937"/>
+            <rect x="44" y="82" width="14" height="10" fill="#1F2937"/>
+            <rect x="66" y="82" width="24" height="8" fill="#2563EB"/>
+          </svg>
+        </div>
+
+        <span class="ticket-code">EXP-2027-8492</span>
+        <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: 16px;">
+          Présentez ce QR Code sur votre smartphone à l'entrée du salon.
+        </p>
+        <button class="btn btn-primary" style="width: 100%;" onclick="showToast('Votre E-Badge PDF a été téléchargé (simulation).'); closeModal('badgeModal');">
+          Télécharger le badge (PDF)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAILS SALON -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal">
+      <div class="badge-header">
+        <div>
+          <span id="detailCat" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">Catégorie</span>
+          <h3 id="detailTitle" style="color: #fff; margin-top: 4px;">Nom du salon</h3>
+        </div>
+        <button onclick="closeModal('detailModal')" style="color: #fff; font-size: 1.3rem;" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="detailMeta" style="font-size: 0.88rem; font-weight: 600; color: var(--color-primary); margin-bottom: 10px;"></p>
+        <p id="detailDesc" style="font-size: 0.92rem; color: var(--color-text-muted); margin-bottom: 16px;"></p>
+        <div style="background:#F8FAFC; border:1px solid var(--color-border); border-radius:12px; padding:14px; font-size:0.86rem; margin-bottom:18px; display:grid; gap:6px;">
+          <div><strong>Horaires d'ouverture :</strong> 09h30 – 19h00</div>
+          <div><strong>Accès :</strong> E-Badge QR nominatif (mobile ou imprimé)</div>
+          <div id="detailStats"></div>
+        </div>
+        <button id="detailBadgeBtn" class="btn btn-primary" style="width: 100%;">
+          Réserver mon E-Badge maintenant
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONNEXION / INSCRIPTION VISITEUR -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="badge-header">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">Espace Visiteur</span>
+          <h3 id="authTitle" style="color: #fff; margin-top: 4px;">Connexion rapide</h3>
+        </div>
+        <button onclick="closeModal('authModal')" style="color: #fff; font-size: 1.3rem;" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); showToast('Bienvenue sur ExpoSphere ! Vous êtes connecté en tant que Visiteur.'); closeModal('authModal');">
+          <div class="form-field">
+            <label for="visitorEmail">Adresse email</label>
+            <input id="visitorEmail" type="email" placeholder="salma.chraibi@exemple.ma" required />
+          </div>
+          <div class="form-field">
+            <label for="visitorPass">Mot de passe</label>
+            <input id="visitorPass" type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const salonsData = [
+      {
+        id: 1,
+        title: "Tech & Industrie Expo 2027",
+        category: "tech",
+        categoryLabel: "Tech & Industrie",
+        city: "Casablanca",
+        venue: "Parc des Expositions Mohammed VI",
+        date: "14 – 16 Mai 2027",
+        price: "Gratuit",
+        isFree: true,
+        exhibitors: 64,
+        conferences: 18,
+        coverClass: "cover-tech",
+        desc: "Le grand rendez-vous de la robotique, du cloud industriel et des solutions B2B."
+      },
+      {
+        id: 2,
+        title: "Foire Nationale de l'Artisanat & Terroir",
+        category: "artisanat",
+        categoryLabel: "Artisanat & Terroir",
+        city: "Marrakech",
+        venue: "Palais des Congrès & Esplanade",
+        date: "02 – 07 Juin 2027",
+        price: "30 MAD",
+        isFree: false,
+        exhibitors: 120,
+        conferences: 8,
+        coverClass: "cover-craft",
+        desc: "Coopératives régionales, savoir-faire traditionnels, poterie, tapis et produits locaux."
+      },
+      {
+        id: 3,
+        title: "GreenBuild — Énergie & Habitat Durable",
+        category: "ecologie",
+        categoryLabel: "Énergie & Habitat",
+        city: "Tanger",
+        venue: "Tanger Med Exhibition Center",
+        date: "20 – 22 Juin 2027",
+        price: "Gratuit",
+        isFree: true,
+        exhibitors: 48,
+        conferences: 14,
+        coverClass: "cover-green",
+        desc: "Solaire, efficacité énergétique, matériaux bas carbone et solutions smart-cities."
+      },
+      {
+        id: 4,
+        title: "Forum Emploi & Métiers du Numérique",
+        category: "emploi",
+        categoryLabel: "Emploi & Formation",
+        city: "Rabat",
+        venue: "Espace Technopolis",
+        date: "10 – 11 Juil. 2027",
+        price: "Gratuit",
+        isFree: true,
+        exhibitors: 38,
+        conferences: 12,
+        coverClass: "cover-job",
+        desc: "Rencontrez 38 entreprises qui recrutent en développement web, mobile, data et sécurité."
+      },
+      {
+        id: 5,
+        title: "Salon Saveurs & Gastronomie du Sud",
+        category: "gastronomie",
+        categoryLabel: "Gastronomie",
+        city: "Agadir",
+        venue: "Parc Expo Agadir",
+        date: "24 – 27 Juil. 2027",
+        price: "25 MAD",
+        isFree: false,
+        exhibitors: 75,
+        conferences: 10,
+        coverClass: "cover-food",
+        desc: "Dégustations, ateliers culinaires en direct et rencontres avec des producteurs locaux."
+      }
+    ];
+
+    let activeCategory = "all";
+
+    function renderSalons() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const city = document.getElementById("cityFilter").value;
+      const freeOnly = document.getElementById("freeOnly").checked;
+      const grid = document.getElementById("salonsGrid");
+
+      const filtered = salonsData.filter(s => {
+        const matchCat = activeCategory === "all" || s.category === activeCategory;
+        const matchCity = city === "all" || s.city === city;
+        const matchFree = !freeOnly || s.isFree;
+        const matchText = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.city.toLowerCase().includes(q) || s.categoryLabel.toLowerCase().includes(q);
+        return matchCat && matchCity && matchFree && matchText;
+      });
+
+      document.getElementById("salonCount").textContent = `${filtered.length} événement(s) affiché(s)`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; background:#fff; border:1px solid var(--color-border); border-radius:16px; padding:32px; text-align:center;">
+          <h3>Aucun salon ne correspond à vos critères</h3>
+          <p style="color:var(--color-text-muted); margin-top:6px;">Essayez de modifier la ville ou la catégorie sélectionnée.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="salon-card">
+          <div class="card-cover ${s.coverClass}">
+            <span class="badge badge-glass">${s.categoryLabel}</span>
+            <span class="badge ${s.isFree ? 'badge-free' : 'badge-paid'}">${s.price}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">${s.date} · ${s.city}</div>
+            <h3 class="card-title">${s.title}</h3>
+            <p class="card-desc">${s.desc}</p>
+            <div class="card-stats">
+              <span>${s.exhibitors} exposants</span>
+              <span>${s.conferences} conférences</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm" onclick="openDetailModal(${s.id})">Voir détails</button>
+              <button class="btn btn-primary btn-sm" onclick="openBadgeModal('${s.title.replace(/'/g, "\\'")}', '${s.date} · ${s.city}')">
+                Obtenir badge
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function selectCategory(cat, clickedEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.cat === cat);
+      });
+      document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+      if (clickedEl && clickedEl.classList.contains("cat-card")) {
+        clickedEl.classList.add("active");
+      }
+      renderSalons();
+      if (clickedEl && clickedEl.classList.contains("cat-card")) {
+        document.getElementById("salons").scrollIntoView();
+      }
+    }
+
+    function filterSalons() { renderSalons(); }
+
+    function toggleFavorite(btn, typeLabel) {
+      btn.classList.toggle("active");
+      const isFav = btn.classList.contains("active");
+      btn.textContent = isFav ? "★ Favori" : "☆ Favori";
+      showToast(isFav ? `${typeLabel} ajouté à vos favoris.` : `${typeLabel} retiré de vos favoris.`);
+    }
+
+    function openBadgeModal(salonTitle, subInfo) {
+      document.getElementById("badgeTitle").textContent = salonTitle;
+      document.getElementById("badgeSub").textContent = subInfo;
+      document.getElementById("badgeModal").classList.add("open");
+    }
+
+    function openDetailModal(id) {
+      const s = salonsData.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("detailCat").textContent = s.categoryLabel;
+      document.getElementById("detailTitle").textContent = s.title;
+      document.getElementById("detailMeta").textContent = `${s.date} · ${s.venue} (${s.city})`;
+      document.getElementById("detailDesc").textContent = s.desc;
+      document.getElementById("detailStats").innerHTML = `<strong>Programme :</strong> ${s.exhibitors} exposants · ${s.conferences} conférences · Tarif : ${s.price}`;
+      document.getElementById("detailBadgeBtn").onclick = () => {
+        closeModal("detailModal");
+        openBadgeModal(s.title, `${s.date} · ${s.city}`);
+      };
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openAuthModal() {
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    ["badgeModal", "detailModal", "authModal"].forEach(id => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    renderSalons();
+  </script>
+</body>
+</html>
