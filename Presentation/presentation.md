@@ -122,141 +122,335 @@ style: |
 
 <!-- _class: title-slide -->
 
-# Salons et Foires
+# Application de Salons & Foires
 
-<div class="brand-row">
-  <img src="ofppt.png" alt="Logo OFPPT" />
-  <img src="solicode.png" alt="Logo SOLICODE" />
-</div>
+**Projet Fil Rouge — SOLICODE**
 
 Ranya Amzghar  
-encadrant : Fouad ES-SARAJ
+Fouad Es-Saraj
+
+2025–2026
 
 ---
 
 ## Remerciements
 
+Je remercie :
+
+- **SOLICODE** et les formateurs pour leur accompagnement ;
+- **Fouad Es-Saraj** pour l'encadrement du projet ;
+- les organisateurs, exposants et visiteurs à l'origine des besoins ;
+- mes collègues pour leurs retours pendant les ateliers.
+
 ---
 
 ## Introduction
+
+- Application destinée aux salons professionnels et foires ;
+- Gestion des événements, secteurs, exposants et stands ;
+- Trois utilisateurs : **organisateur, exposant, visiteur** ;
+- Objectif : centraliser les informations et faciliter les réservations.
 
 ---
 
 ## Contexte du projet
 
+- Informations dispersées entre WhatsApp, Excel, e-mails et affiches ;
+- Suivi manuel des inscriptions et des stands ;
+- Risque de doublons et d'informations contradictoires ;
+- Besoin d'une interface simple, fiable et accessible sur mobile.
+
+---
+
+## Vision produit
+
+- **Centraliser** événements, exposants et stands ;
+- **Simplifier** la publication et la recherche ;
+- **Fiabiliser** les réservations ;
+- **Accéder** aux informations depuis un téléphone.
+
+**Périmètre MVP**
+
+Secteurs · Événements · Exposants · Stands · Recherche · Rôles
+
+---
+
+## Publics cibles
+
+| Organisateur | Exposant | Visiteur |
+|---|---|---|
+| Publier les événements | Trouver un salon | Découvrir les événements |
+| Gérer les stands | Réserver un emplacement | Filtrer par secteur |
+| Suivre les inscriptions | Consulter son profil | Consulter les détails |
+
+---
+
+## Méthodologie Scrum
+
+- Rôles : Product Owner, équipe, Scrum Master ;
+- Travail découpé en sprints courts ;
+- Backlog priorisé avec **MoSCoW** ;
+- Réunions : planification, revue et rétrospective ;
+- Sprint 0 terminé : cadrage, analyse et conception.
+
 ---
 
 <!-- _class: image-only -->
 
-## Method: Scrum
+## Méthode Scrum
 
-![Méthode Scrum](../Rapport/rapport/M%C3%A9thodologie%20Scrum/scrum.png)
+![Méthode Scrum](../Rapport/M%C3%A9thodologie%20Scrum/scrum.png)
 
 ---
+
 <!-- _class: image-only -->
 
 ## Processus 2TUP
 
-![Processus 2TUP](../Rapport/rapport/Processus%202TUP/images.jpg)
+![Processus 2TUP](../Rapport/Processus%202TUP/images.jpg)
 
 ---
+
 <!-- _class: design-slide -->
 
 ## Design Thinking
 
 <div class="design-card">
-  <img src="../Rapport/rapport/Design%20Thinking/design_thinking.jpg" alt="Design Thinking" />
+  <img src="../Rapport/Design%20Thinking/design_thinking.jpg" alt="Design Thinking" />
 </div>
 
 ---
 
 ## Planification
 
+- **Sprint 0** : cadrage, vision, backlog, empathie ;
+- **Sprint 1** : socle technique et secteurs ;
+- **Sprint 2** : événements ;
+- **Sprint 3** : exposants et stands ;
+- **Sprint 4** : authentification et recherche ;
+- **Sprint 5** : tests, finitions et déploiement.
+
 ---
 
 ## Branche fonctionnelle
+
+- Organisateur : création, modification et suppression ;
+- Exposant : inscription et réservation ;
+- Visiteur : recherche et consultation ;
+- Règle principale : **un stand réservé ne peut être attribué deux fois**.
 
 ---
 
 ## Carte d'empathie
 
+### Organisateur
+
+Stress lié aux doublons et aux listes multiples.
+
+### Exposant
+
+Besoin de prix, dates, surface et confirmation rapide.
+
+### Visiteur
+
+Recherche d'événements fiables près de chez lui.
+
+**Synthèse :** centraliser · simplifier · sécuriser · guider
+
 ---
 
 ## Définition du problème
+
+- Les données sont réparties sur plusieurs outils ;
+- Les stands sont suivis manuellement ;
+- Les exposants reçoivent des informations incomplètes ;
+- Les visiteurs ne trouvent pas facilement les événements.
+
+> Comment permettre à chaque utilisateur d'accéder rapidement à une information fiable ?
 
 ---
 
 ## Idéation
 
+- Une seule application pour tous les acteurs ;
+- Tableau de bord pour l'organisateur ;
+- Recherche combinée par secteur, ville et date ;
+- États visuels : **libre** / **réservé** ;
+- Confirmation avant chaque suppression ;
+- Interface responsive à partir de 320 px.
+
 ---
 
 ## Diagramme de cas d'utilisation
+
+### Acteurs
+
+- Administrateur ;
+- Organisateur ;
+- Exposant ;
+- Visiteur.
+
+### Cas principaux
+
+Gérer les événements · Gérer les stands · Réserver · Rechercher · Consulter
+
+---
+
+<!-- _class: image-only -->
+
+## Diagramme de cas d'utilisation
+
+![Diagramme de cas d'utilisation](../Rapport/Diagramme%20de%20cas%20d'utilisation/diagramme-de-cas-utilisation.png)
 
 ---
 
 ## Stack technologique
 
-- **Backend** · PHP 8.2 · Laravel 12
-- **Autorisations** · Spatie Laravel Permission
-- **Mobile** · NativePHP
-- **Frontend** · Blade · Tailwind CSS · Alpine · Preline · Vite
-- **Base de données** · MySQL
-- **Diagrammes** · Mermaid · PlantUML
+- **Backend prévu** : PHP 8 · Laravel ;
+- **Base prévue** : MySQL ;
+- **Frontend prévu** : Blade · Tailwind · Alpine.js ;
+- **Sécurité** : validation, CSRF, rôles et hachage ;
+- **Tests** : PHPUnit ;
+- **Mobile prévu** : évolution Android avec API.
+
+> La stack ci-dessus décrit la cible prévue du MVP.
 
 ---
 
-## Architecture
+## Architecture cible
 
-**Présentation** → **Logique métier** → **Accès aux données**
-
-Navigateur · HTML / JavaScript
-
-↓ API HTTP / JSON
-
-PHP · Services · DAO
+**Navigateur**
 
 ↓
 
-Fichier JSON
+**Contrôleurs Laravel**
+
+↓
+
+**Modèles & règles métier**
+
+↓
+
+**Base de données MySQL**
 
 ---
 
-## Prototype musical
+## Architecture du prototype actuel
 
-- Genres · Artistes · Morceaux
-- Création · Consultation · Modification · Suppression
-- Statut · Brouillon ou publié
-- Couvertures · Fichiers audio
+- Frontend : HTML · Tailwind CSS via CDN · JavaScript ;
+- Backend : PHP natif ;
+- API : endpoints HTTP / JSON ;
+- Stockage : fichiers JSON ;
+- Gestion partielle : événements et secteurs.
+
+> Ce prototype n'est pas encore l'application Laravel/MySQL cible.
+
+---
+
+## Fonctionnalités du prototype
+
+- CRUD des événements ;
+- CRUD des secteurs ;
+- Recherche et filtres ;
+- Détails et modales ;
+- Confirmation de suppression ;
+- Notifications ;
+- Endpoints pour exposants et stands.
 
 ---
 
 ## Relations des données
 
-- **Artiste** → plusieurs morceaux
-- **Genre** → plusieurs morceaux
-- **Morceau** → un artiste + un genre
+- **Événement** contient plusieurs **stands** ;
+- **Exposant** réserve au plus un stand actif ;
+- **Secteur** regroupe plusieurs **exposants** ;
+- Un stand appartient à un seul événement.
 
----
-
-## Structure technique
-
-- **Frontend** · HTML · CSS / Tailwind · JavaScript
-- **Backend** · PHP · Contrôleurs · Services · DAO
-- **API** · REST
-- **Données** · MySQL / MariaDB · prototype JSON
+![Diagramme de classes](../Rapport/Diagramme%20de%20classes/diagramme-de-classes.png)
 
 ---
 
 ## Diagramme de classes
 
+- **Evenement** : nom, dates, lieu, ville, statut ;
+- **Stand** : numéro, superficie, prix, statut ;
+- **Exposant** : raison sociale, e-mail, téléphone ;
+- **Secteur_activité** : nom, description.
+
+**Intégrité**
+
+Numéro unique · événement lié · stand réservé une seule fois
+
 ---
 
-## Maquettes
+## Maquettes et interface
+
+- Page d'accueil responsive ;
+- Liste et filtres des événements ;
+- Recherche par mot-clé, secteur, ville et date ;
+- Interface d'administration pour événements et secteurs ;
+- Charte : bleu marine, bleu principal et fond clair ;
+- Affichage validé lors du Sprint 0 à 375, 768 et 1280 px.
+
+---
+
+## Parcours utilisateur
+
+### Visiteur
+
+Accueil → Recherche → Résultats → Détails
+
+### Exposant
+
+Connexion → Événement → Stands disponibles → Réservation
+
+### Organisateur
+
+Connexion → Tableau de bord → Ajouter ou modifier → Confirmation
 
 ---
 
 ## Réalisation
 
+- Prototype PHP fonctionnel disponible ;
+- Vérification syntaxique PHP réussie ;
+- Vérification JavaScript réussie ;
+- API testées avec des réponses HTTP 200 ;
+- Laravel/MySQL et authentification encore à intégrer ;
+- Réservation et interface complète des exposants à finaliser ;
+- Tests PHPUnit à créer.
+
+---
+
+## Difficultés rencontrées
+
+- Passage des données JSON vers une base relationnelle ;
+- Organisation des relations entre événements, stands et exposants ;
+- Validation des règles de réservation ;
+- Séparation prévue des rôles ;
+- Documentation des tests et de l'environnement ;
+- Maintien de la cohérence entre maquette, prototype et cible.
+
+---
+
+## Prochaines étapes
+
+1. Installer Laravel et configurer MySQL ;
+2. Migrer les données JSON ;
+3. Finaliser les CRUD ;
+4. Implémenter authentification et rôles ;
+5. Ajouter les tests PHPUnit ;
+6. Tester les parcours sur mobile ;
+7. Déployer une version démontrable.
+
 ---
 
 ## Démonstration
+
+- Accueil et recherche ;
+- Liste des événements ;
+- Ajout, modification et suppression ;
+- Recherche des secteurs ;
+- Modales et notifications ;
+- États vide, succès et erreur ;
+- Réponse des API PHP/JSON.
