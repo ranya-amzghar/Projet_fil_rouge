@@ -22,5 +22,3 @@ La console d'administration constitue un artefact séparé dans `Projet_fil_roug
 | Réservation | Fonctionnalité prévue ; parcours de bout en bout non constaté |
 | Administration des événements et secteurs | Prototype d'interface relié aux API |
 | Administration des exposants et stands | Endpoints serveur présents ; interface intégrée non constatée |
-
-Le procès-verbal de la revue Sprint 0 indique une vérification responsive de la maquette à 375 px, 768 px et 1280 px. Les autres validations d'affichage ne sont pas documentées.

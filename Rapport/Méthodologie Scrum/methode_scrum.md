@@ -2,7 +2,7 @@
 
 Scrum organise le travail en sprints, avec priorisation du Product Backlog, revue des livrables et rétrospective. Le projet est individuel : Ranya Amzghar cumule les rôles de Product Owner, Scrum Master et développeuse, selon la note de cadrage.
 
-![Figure 3 : La méthode SCRUM](scrum.png)
+![Figure 3 : La méthode SCRUM](Méthode-Scrum.png)
 
 *Figure 3 : La méthode SCRUM*
 

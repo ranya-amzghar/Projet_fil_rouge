@@ -89,34 +89,82 @@ style: |
   }
 
   section.title-slide {
-    background: #111111;
-    color: #F5F5F0;
+    position: relative;
+    background: linear-gradient(135deg, #FAFAF7 0%, #F1F3E9 100%);
+    color: #20251F;
     text-align: center;
     justify-content: center;
     align-items: center;
+    border: 14px solid #FFFFFF;
   }
 
   section.title-slide h1 {
-    color: #F0B000;
+    color: #20251F;
     border: none;
-    font-size: 48px;
-    margin-bottom: 32px;
+    font-size: 46px;
+    line-height: 1.12;
+    max-width: 760px;
+    margin: 56px auto 20px;
   }
 
-  section.title-slide h2 {
-    color: #F5F5F0;
-    border: none;
-    font-weight: 400;
+  section.title-slide .project-label {
+    color: #A37700;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 18px;
   }
 
   section.title-slide p {
-    color: #F5F5F0;
-    font-size: 24px;
+    color: #4F554B;
+    font-size: 20px;
     margin-bottom: 12px;
   }
 
   section.title-slide strong {
-    color: #F0B000;
+    color: #20251F;
+    font-size: 24px;
+  }
+
+  section.title-slide .partner-logos {
+    position: absolute;
+    top: 34px;
+    left: 48px;
+    right: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  section.title-slide .partner-logos img {
+    display: inline-block;
+    width: auto;
+    max-height: 54px;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  section.title-slide .partner-logos img.ofppt-logo {
+    max-height: 64px;
+  }
+
+  section.title-slide .title-accent {
+    width: 84px;
+    height: 5px;
+    background: #F0B000;
+    margin: 0 auto 28px;
+  }
+
+  section.title-slide .author-block {
+    margin-top: 18px;
+  }
+
+  section.title-slide .author-block p {
+    font-size: 18px;
+    margin: 8px 0 0;
   }
 
   section.image-only {
@@ -134,9 +182,42 @@ style: |
   }
 
   section.image-only img {
-    max-height: 340px;
+    max-height: 520px;
     margin: 8px auto 18px;
     border-radius: 6px;
+  }
+
+  section.image-only.light-method-slide {
+    background: linear-gradient(135deg, #FAFAF7 0%, #F1F3E9 100%);
+    color: #222222;
+  }
+
+  section.image-only.light-method-slide h2 {
+    color: #222222;
+    border-bottom-color: #F0B000;
+  }
+
+  section.image-only.light-method-slide strong {
+    color: #A37700;
+  }
+
+  section.image-only.light-method-slide {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  section.image-only.light-method-slide h2 {
+    margin-bottom: 14px;
+  }
+
+  section.image-only.light-method-slide img {
+    max-height: 404px;
+    margin: 4px auto 10px;
+  }
+
+  section.image-only.light-method-slide ul,
+  section.image-only.light-method-slide ol {
+    margin-bottom: 0;
   }
 
   section.design-slide img {
@@ -178,11 +259,42 @@ style: |
 
 <!-- _class: title-slide -->
 
+<div class="project-label">Projet Fil Rouge · 2026-2027</div>
+
+<div class="partner-logos">
+  <img src="assets/solicode.png" alt="Logo SoliCode">
+  <img class="ofppt-logo" src="assets/ofppt_logo.png" alt="Logo OFPPT">
+</div>
+
 # Application de gestion des Salons et Foires
 
-**Ranya Amzghar**
+<div class="title-accent"></div>
 
-Encadrant : Fouad ES-SARAJ
+<div class="author-block">
+  <strong>Réalisée par : Ranya Amzghar</strong>
+
+  <p><strong>Encadrant : Fouad ES-SARAJ</strong></p>
+</div>
+
+---
+
+## Plan de la présentation
+
+1. **Cadre du projet**
+   - Contexte, problématique et objectifs
+   - Cahier des charges
+
+2. **Méthodologie et analyse**
+   - Scrum, 2TUP et Design Thinking
+   - Empathie, personas et idéation
+
+3. **Conception technique**
+   - Stack technologique et architecture
+   - Modèle de données, cas d'utilisation et maquettes
+
+4. **Réalisation et démonstration**
+   - Prototype développé
+   - Fonctionnalités, interfaces et perspectives
 
 ---
 
@@ -221,11 +333,11 @@ Une application web qui centralise les informations et facilite la gestion des s
 
 ---
 
-<!-- _class: image-only -->
+<!-- _class: image-only light-method-slide -->
 
 ## Méthodologie : Scrum
 
-![Méthode Scrum](../Rapport/M%C3%A9thodologie%20Scrum/scrum.png)
+![Méthode Scrum](../Rapport/M%C3%A9thodologie%20Scrum/Méthode-Scrum.png)
 
 - Travail organisé en sprints.
 - Priorisation du Product Backlog.
@@ -233,11 +345,11 @@ Une application web qui centralise les informations et facilite la gestion des s
 
 ---
 
-<!-- _class: image-only -->
+<!-- _class: image-only light-method-slide -->
 
 ## Processus 2TUP
 
-![Processus 2TUP](../Rapport/Processus%202TUP/images.jpg)
+![Processus 2TUP](../Rapport/Processus%202TUP/Méthode-2TUP.png)
 
 - **Branche fonctionnelle** : analyse des besoins des utilisateurs.
 - **Branche technique** : choix de l'architecture et des technologies.
@@ -249,22 +361,24 @@ Une application web qui centralise les informations et facilite la gestion des s
 
 ## Design Thinking
 
-![Design Thinking](../Rapport/Design%20Thinking/design_thinking.jpg)
+![Design-Thinking](../Rapport/Design%20Thinking/Design-Thinking.png)
 
 ---
 
 ## Planification
 
-Le projet est organisé en six sprints de deux semaines.
+Le projet est organisé en **six sprints de deux semaines**, avec une priorisation MoSCoW du Product Backlog.
 
-| Sprint | Objectif | État |
-| --- | --- | --- |
-| Sprint 0 | Cadrage et conception | Terminé |
-| Sprint 1 | Socle technique et secteurs | À planifier |
-| Sprint 2 | Gestion des événements | Prévu |
-| Sprint 3 | Exposants et stands | Prévu |
-| Sprint 4 | Authentification et recherche | Prévu |
-| Sprint 5 | Tests et déploiement | Prévu |
+| Période | Sprint | Objectif | Livrables |
+| --- | --- | --- | --- |
+| Cadrage | Sprint 0 | Cadrage et conception UI/UX | Vision, backlog, personas, user flows, UI Kit, maquette |
+| 2 semaines | Sprint 1 | Socle technique et secteurs | Laravel, MySQL, CRUD Secteurs — **18 pts** |
+| 2 semaines | Sprint 2 | Gestion des événements | CRUD Événements — **17 pts** |
+| 2 semaines | Sprint 3 | Exposants et stands | Inscription, réservation, disponibilité — **29 pts** |
+| 2 semaines | Sprint 4 | Authentification et recherche | Rôles, filtres, recherche — **22 pts** |
+| 2 semaines | Sprint 5 | Finitions et mise en production | Tests, corrections, déploiement — **14 pts** |
+
+**134 points au total**, dont **31 user stories** : 20 *Must*, 6 *Should*, 3 *Could* et 2 *Won't* pour le MVP.
 
 ---
 
@@ -474,17 +588,11 @@ Ces relations représentent le modèle métier prévu.
 
 ---
 
-## Maquettes
+<!-- _class: image-only light-method-slide -->
 
-**Maquette visiteur : ExpoSphere**
+## Maquette visiteur
 
-- Page d'accueil responsive.
-- Recherche et filtres des événements.
-- Cartes des salons et des exposants.
-- Programme des événements.
-- Badge de démonstration et fenêtres modales.
-
-La maquette est indépendante et n'est pas connectée au backend PHP.
+![Maquette ExpoSphere](assets/maquette.png)
 
 ---
 
@@ -507,19 +615,6 @@ La maquette est indépendante et n'est pas connectée au backend PHP.
 
 ---
 
-## Tests et validation
-
-Vérifications techniques effectuées :
-
-- Syntaxe PHP : **18 fichiers vérifiés, aucune erreur**.
-- Syntaxe JavaScript : vérification réussie.
-- Requêtes HTTP vers l'interface et les quatre API : réponses HTTP 200.
-- Données JSON : réponses lisibles.
-
-Les tests automatisés métier avec PHPUnit restent à réaliser.
-
----
-
 ## Démonstration
 
 **Présentation du prototype d'administration :**
@@ -533,4 +628,4 @@ Les tests automatisés métier avec PHPUnit restent à réaliser.
 
 ---
 
-**Merci pour votre attention !**
+**Merci pour votre attention.**

@@ -25,5 +25,3 @@ Le prototype disponible utilise PHP natif, HTML, Tailwind CSS chargé par CDN, J
 4. Implémentation incrémentale par sprint, selon le backlog.
 5. Tests manuels et automatisés prévus par la Definition of Done.
 6. Déploiement et préparation de la soutenance prévus au Sprint 5.
-
-Dans les documents disponibles, seul le Sprint 0 est déclaré terminé. Les activités de développement, de test et de déploiement sont à distinguer du prototype observé et restent à documenter au niveau des sprints.

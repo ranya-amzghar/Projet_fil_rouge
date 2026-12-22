@@ -43,13 +43,13 @@ Objectif du sprint atteint : 100 % des livrables prévus.
 
 ## 5. Plan d'actions
 
-| # | Action | Échéance | Responsable |
-|---|---|---|---|
-| 1 | Réaliser 11 entretiens courts (organisateurs, exposants, visiteurs) | Semaine 1 du Sprint 1 | Ranya |
-| 2 | Créer le dépôt GitHub et pousser le Sprint 0 | Jour 1 du Sprint 1 | Ranya |
-| 3 | Rédiger le schéma SQL et les diagrammes de classes / cas d'utilisation | Semaine 1 du Sprint 1 | Ranya |
-| 4 | Fixer un rituel quotidien de 10 minutes (point d'avancement écrit) | Dès le Sprint 1 | Ranya |
-| 5 | Tester la maquette sur un vrai téléphone et recueillir des retours | Semaine 1 du Sprint 1 | Ranya |
+| # | Action | Échéance | 
+|---|---|---|
+| 1 | Réaliser 11 entretiens courts (organisateurs, exposants, visiteurs) | Semaine 1 du Sprint 1 |
+| 2 | Créer le dépôt GitHub et pousser le Sprint 0 | Jour 1 du Sprint 1 |
+| 3 | Rédiger le schéma SQL et les diagrammes de classes / cas d'utilisation | Semaine 1 du Sprint 1 |
+| 4 | Fixer un rituel quotidien de 10 minutes (point d'avancement écrit) | Dès le Sprint 1 |
+| 5 | Tester la maquette sur un vrai téléphone et recueillir des retours | Semaine 1 du Sprint 1 |
 
 ## 6. Indicateurs
 
@@ -60,6 +60,3 @@ Objectif du sprint atteint : 100 % des livrables prévus.
 | Points du backlog | 134 |
 | Points prévus au Sprint 1 | 18 |
 
-## 7. Engagement pour le Sprint 1
-
-Livrer un socle technique propre et un module Secteur d'activité complet (CRUD Laravel : routes, contrôleur, modèle, vues Blade stylées avec le UI Kit), avec des tests PHPUnit.

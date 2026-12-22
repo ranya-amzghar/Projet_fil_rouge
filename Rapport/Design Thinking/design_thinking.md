@@ -7,7 +7,7 @@ Le Design Thinking a été utilisé pour garder les organisateurs, exposants et 
 Le Design Thinking est une approche de résolution de problèmes centrée sur l’humain. Elle vise à comprendre en profondeur les besoins réels des utilisateurs afin de concevoir des solutions innovantes, utiles et adaptées. Cette méthode est largement utilisée dans les domaines du design, de la technologie, de l’éducation et de l’innovation pour répondre à des problématiques complexes.
 
 <div align="center">
-  <img src="./design_thinking.jpg" alt="Méthodologie Design Thinking" width="700" />
+  <img src="./Design-Thinking.png" alt="Méthodologie Design Thinking" width="700" />
 </div>
 
 *Figure : Méthodologie Design Thinking*

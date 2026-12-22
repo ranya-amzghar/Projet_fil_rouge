@@ -1,4 +1,4 @@
-# UI Kit - ExpoSphere
+# UI Kit 
 
 Ce document décrit le système visuel réellement appliqué dans la maquette `maquettes/index.html`.
 
@@ -6,7 +6,7 @@ La maquette utilise du CSS personnalisé dans une balise `<style>`, Google Fonts
 
 ## 1. Identité visuelle
 
-**ExpoSphere** utilise une identité professionnelle et institutionnelle :
+L'application utilise une identité professionnelle et institutionnelle :
 
 - Bleu marine pour la confiance et la navigation.
 - Bleu vif pour les actions principales.

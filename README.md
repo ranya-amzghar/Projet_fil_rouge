@@ -2,7 +2,7 @@
 
 Application web de gestion de salons et foires : elle permet aux organisateurs de publier et gérer des événements, aux exposants de s'inscrire et de réserver un stand, et aux visiteurs de découvrir les événements par secteur d'activité.
 
-> Projet Fil Rouge / PFE — Auteure : **Ranya Amzghar** — Formation SOLICODE (SIMPLON / OFPPT), Tanger, 2025-2026.
+> Projet Fil Rouge / PFE — Auteure : **Ranya Amzghar** — Formation SOLICODE (SIMPLON / OFPPT), Tanger, 2026-2027.
 
 ## Statut
 
@@ -67,4 +67,4 @@ Projet mené en **Scrum** (sprints courts, Product Backlog priorisé selon la m�
 
 ## Auteure
 
-Ranya Amzghar — ranyaamzghar@gmail.com — [github.com/ranya-tech](https://github.com/ranya-tech)
+Ranya Amzghar — ranyaamzghar@gmail.com — [github.com/ranya-amzghar](https://github.com/ranya-amzghar)

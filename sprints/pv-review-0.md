@@ -5,9 +5,7 @@
 | **Projet** | Application de Salons & Foires |
 | **Sprint** | 0 — Cadrage, analyse et conception UI/UX |
 | **Date de la revue** | 20 décembre 2026 |
-| **Durée** | 1 heure |
-| **Participants** | Ranya Amzghar (Product Owner, Scrum Master, développeuse), encadrant(e) / formateur(trice) |
-| **Lieu** | Tanger |
+| **Participants** | Ranya Amzghar (Product Owner, Scrum Master, développeuse), encadrant / formateur|
 
 ## 1. Objectif du sprint
 
@@ -62,14 +60,3 @@ La maquette porte sur la **page d'accueil**, réalisée avec Tailwind CSS, Preli
 ## 7. Backlog du Sprint 1 proposé
 
 US01 à US07 : base de données, structure du projet, CRUD Secteur d'activité (18 points).
-
-## 8. Décision
-
-Le Sprint 0 est **accepté**. Le Sprint 1 peut démarrer.
-
-## 9. Signatures
-
-| Rôle | Nom | Signature |
-|---|---|---|
-| Product Owner / Scrum Master | Ranya Amzghar | |
-| Encadrant(e) | | |
