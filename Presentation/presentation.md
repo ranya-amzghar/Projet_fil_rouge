@@ -211,7 +211,7 @@ style: |
   }
 
   section.image-only.light-method-slide img {
-    max-height: 404px;
+    max-height: 434px;
     margin: 4px auto 10px;
   }
 
