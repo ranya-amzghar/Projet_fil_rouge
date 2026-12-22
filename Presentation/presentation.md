@@ -538,7 +538,6 @@ Fichiers JSON
 - **Exposant** → peut réserver un ou plusieurs stands.
 - **Stand** → peut être réservé par au plus un exposant à la fois.
 
-Ces relations représentent le modèle métier prévu.
 
 ---
 
